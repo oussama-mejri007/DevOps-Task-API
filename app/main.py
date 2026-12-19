@@ -1,12 +1,14 @@
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI(
     title="Task Management API",
     description="A REST API for managing tasks",
     version="1.0.0"
 )
+Instrumentator().instrument(app).expose(app)
 
 # Task data model
 class Task(BaseModel):

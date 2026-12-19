@@ -1,0 +1,8 @@
+
+services:
+  api:
+    image: oussamamejri/task-api:v1
+    container_name: task-api-compose
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: task-api-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: task-api.rules
+      rules:
+        - alert: TaskAPIDown
+          expr: absent(up{service="task-api-service"})
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Task API is down"
+            description: "Prometheus cannot find the Task API targets for 1 minute."
